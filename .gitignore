@@ -14,3 +14,6 @@ graphrag_jobs_data.json
 graph_rag_jobs_*.md
 graphrag_jobs_*.md
 graphrag_papers_oss.md
+# 조사 자료(채용공고 분석 보고서 등)는 공개하지 않음
+research/*
+!research/.gitkeep
