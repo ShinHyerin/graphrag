@@ -1,0 +1,16 @@
+.venv/
+.venv_broken/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/
+papers/*.pdf
+# 원본 데이터: 실수로 복사돼도 커밋되지 않게 이름으로 막음
+graphrag_jobs_data.json
+graph_rag_jobs_*.md
+graphrag_jobs_*.md
+graphrag_papers_oss.md
