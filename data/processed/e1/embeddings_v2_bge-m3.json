@@ -1,0 +1,25 @@
+{
+ "model": "BAAI/bge-m3",
+ "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+ "device": "cuda",
+ "dtype": "fp16",
+ "input": "header + \"\\n\" + text",
+ "batch": 8,
+ "passages_file": "passages_v2.jsonl",
+ "passages_sha256": "f928abc3675570debd40b8d2827195f544d3b8ce36a7027c0ca85a010748e13e",
+ "count": 4413,
+ "dim": 1024,
+ "tokens_total": 984992,
+ "tokens_max": 512,
+ "dense_sha256": "ff7102ea8dea5b8b05e49510e2473106e52840e67e4ac759927bebd4c0a45096",
+ "load_seconds": 7.1,
+ "encode_seconds": 33.6,
+ "gpu_peak_mib": 1205,
+ "api_cost_usd": 0,
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.20.2",
+  "sentence-transformers": "6.2.0",
+  "numpy": "2.4.6"
+ }
+}

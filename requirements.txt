@@ -1,3 +1,13 @@
+# PyTorch는 CUDA 13.0 빌드를 쓴다 (RTX 5060 = sm_120). PyPI 기본 빌드 대신 이 색인에서 받는다.
+--extra-index-url https://download.pytorch.org/whl/cu130
 anthropic==2.23.0
 neo4j==6.4.1
 python-dotenv==1.2.4
+# 검색 실험 (Phase 1-A). 선정 근거: docs/ENVIRONMENT_SETUP_REPORT.md
+torch==2.14.1+cu130
+transformers==5.20.2
+sentence-transformers==6.2.0
+huggingface-hub==1.33.0
+numpy==2.4.6
+bm25s==0.3.15
+pytest==9.1.1
