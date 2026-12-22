@@ -17,3 +17,10 @@ graphrag_papers_oss.md
 # 조사 자료(채용공고 분석 보고서 등)는 공개하지 않음
 research/*
 !research/.gitkeep
+
+# 가공한 passage에는 재배포 조건이 확인되지 않은 댓글 원문이 들어 있어 올리지 않는다
+data/processed/e1/passages*.jsonl
+# 임베딩은 원문에서 만든 파생물이라 passage 파일처럼 올리지 않는다
+data/processed/e1/embeddings*.npz
+# 검색 결과에는 원문이 들어가 passage 파일처럼 올리지 않는다
+data/processed/e1/runs/

@@ -1,0 +1,801 @@
+{
+ "targets": {
+  "changelog": {
+   "collected": 6
+  },
+  "commit_info": {
+   "collected": 6
+  },
+  "gate_code": {
+   "collected": 7,
+   "missing": 1
+  },
+  "gate_doc": {
+   "collected": 11
+  },
+  "issue": {
+   "collected": 12
+  },
+  "issue_comment": {
+   "collected": 12
+  },
+  "kep_metadata": {
+   "collected": 12
+  },
+  "kep_readme": {
+   "collected": 12
+  },
+  "license": {
+   "collected": 3
+  },
+  "pr_comment": {
+   "collected": 15
+  },
+  "pr_review": {
+   "collected": 15
+  },
+  "pr_review_comment": {
+   "collected": 15
+  },
+  "proxy_code": {
+   "collected": 1
+  },
+  "pull_request": {
+   "collected": 15
+  }
+ },
+ "not_collected": {
+  "CODE-v1.33.0-versioned_kube_features.go": {
+   "status": "missing",
+   "reason": "해당 ref에 파일 없음"
+  }
+ },
+ "api_calls": {
+  "total": 105,
+  "by_status": {
+   "200": 105
+  },
+  "authenticated": 57,
+  "first": "2026-12-22T02:38:47+00:00",
+  "last": "2026-12-22T02:59:47+00:00"
+ },
+ "records": {
+  "changelog": 6,
+  "gate_code": 8,
+  "proxy_code": 1,
+  "gate_doc": 11,
+  "issue": 12,
+  "issue_comment": 767,
+  "kep_readme": 12,
+  "kep_metadata": 12,
+  "license": 3,
+  "pull_request": 15,
+  "pr_comment": 270,
+  "pr_review_comment": 1043,
+  "pr_review": 761
+ },
+ "duplicates": {
+  "duplicate_source_ids": [],
+  "identical_content_groups": 58,
+  "identical_content_extra_records": 215,
+  "by_type": {
+   "gate_code": 1,
+   "issue_comment": 22,
+   "pr_comment": 18,
+   "pr_review_comment": 17
+  }
+ },
+ "bot_comments": {
+  "issue_comment": 50,
+  "pr_comment": 71
+ },
+ "empty_body": {
+  "pr_review": 721
+ },
+ "kep_issue": {
+  "536": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 102,
+   "comment_count_collected": 102
+  },
+  "1880": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 92,
+   "comment_count_collected": 92
+  },
+  "2433": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 113,
+   "comment_count_collected": 113
+  },
+  "2593": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 71,
+   "comment_count_collected": 71
+  },
+  "3015": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 54,
+   "comment_count_collected": 54
+  },
+  "3866": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 48,
+   "comment_count_collected": 48
+  },
+  "4004": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 64,
+   "comment_count_collected": 64
+  },
+  "4444": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 48,
+   "comment_count_collected": 48
+  },
+  "4858": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 47,
+   "comment_count_collected": 47
+  },
+  "5311": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 60,
+   "comment_count_collected": 60
+  },
+  "5343": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 28,
+   "comment_count_collected": 28
+  },
+  "5495": {
+   "issue_collected": true,
+   "label_sig_network": true,
+   "body_links_own_kep_dir": true,
+   "comment_count_reported": 40,
+   "comment_count_collected": 40
+  }
+ },
+ "pr_links": {
+  "109090": {
+   "issue_body": [
+    2593
+   ],
+   "issue_comment": [
+    2593
+   ],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    2593
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "121229": {
+   "issue_body": [],
+   "issue_comment": [],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    2593
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "123845": {
+   "issue_body": [
+    4004
+   ],
+   "issue_comment": [
+    4004
+   ],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    4004
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "126720": {
+   "issue_body": [
+    4004
+   ],
+   "issue_comment": [],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    4004
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "126721": {
+   "issue_body": [],
+   "issue_comment": [],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [],
+   "cherry_pick_of": [
+    126720
+   ],
+   "direct": false,
+   "via_backport_only": true
+  },
+  "129713": {
+   "issue_body": [
+    4004
+   ],
+   "issue_comment": [
+    4004
+   ],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    4004
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "136673": {
+   "issue_body": [],
+   "issue_comment": [],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    4004
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "121046": {
+   "issue_body": [
+    3866
+   ],
+   "issue_comment": [
+    3866
+   ],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    3866
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "124383": {
+   "issue_body": [
+    3866
+   ],
+   "issue_comment": [
+    3866
+   ],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    3866
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "129653": {
+   "issue_body": [
+    3866
+   ],
+   "issue_comment": [
+    3866
+   ],
+   "kep_readme": [],
+   "pr_body_mentions_kep": [
+    3866
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "115075": {
+   "issue_body": [
+    1880
+   ],
+   "issue_comment": [
+    1880
+   ],
+   "kep_readme": [
+    1880
+   ],
+   "pr_body_mentions_kep": [
+    1880
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "116516": {
+   "issue_body": [
+    1880
+   ],
+   "issue_comment": [
+    1880
+   ],
+   "kep_readme": [
+    1880
+   ],
+   "pr_body_mentions_kep": [
+    1880
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "122047": {
+   "issue_body": [
+    1880
+   ],
+   "issue_comment": [
+    1880
+   ],
+   "kep_readme": [
+    1880
+   ],
+   "pr_body_mentions_kep": [
+    1880
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "125021": {
+   "issue_body": [
+    1880
+   ],
+   "issue_comment": [
+    1880
+   ],
+   "kep_readme": [
+    1880
+   ],
+   "pr_body_mentions_kep": [
+    1880
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  },
+  "128971": {
+   "issue_body": [
+    1880
+   ],
+   "issue_comment": [
+    1880
+   ],
+   "kep_readme": [
+    1880
+   ],
+   "pr_body_mentions_kep": [
+    1880
+   ],
+   "cherry_pick_of": [],
+   "direct": true,
+   "via_backport_only": false
+  }
+ },
+ "pr_link_summary": {
+  "issue_body_pr_refs": 46,
+  "issue_body_pr_refs_not_collected": [
+   72046,
+   106433,
+   108747,
+   118189,
+   120954,
+   122550,
+   123487,
+   123812,
+   125838,
+   128786,
+   130101,
+   130673,
+   130742,
+   130844,
+   130944,
+   130945,
+   132127,
+   132339,
+   134457,
+   134493,
+   134539,
+   135426,
+   136112,
+   136389,
+   137053,
+   139282,
+   139397,
+   139777,
+   139957,
+   141733,
+   141979
+  ]
+ },
+ "pr_comment_count_mismatches": {
+  "PR116516.review_comments": {
+   "reported": 344,
+   "collected_unique": 345
+  }
+ },
+ "pr_release": {
+  "109090": {
+   "changelog_sections": [],
+   "milestone": "v1.25",
+   "base": "master",
+   "merged_at": "2022-08-07T22:40:18Z",
+   "first_tag_containing": "v1.25.0"
+  },
+  "121229": {
+   "changelog_sections": [
+    "v1.29.0",
+    "v1.29.0-alpha.3"
+   ],
+   "milestone": "v1.29",
+   "base": "master",
+   "merged_at": "2023-10-15T00:56:34Z",
+   "first_tag_containing": "v1.29.0"
+  },
+  "123845": {
+   "changelog_sections": [
+    "v1.31.0",
+    "v1.31.0-alpha.1"
+   ],
+   "milestone": "v1.31",
+   "base": "master",
+   "merged_at": "2024-05-08T19:23:20Z",
+   "first_tag_containing": "v1.31.0"
+  },
+  "126720": {
+   "changelog_sections": [
+    "v1.32.0",
+    "v1.32.0-alpha.1"
+   ],
+   "milestone": "v1.32",
+   "base": "master",
+   "merged_at": "2024-08-15T20:11:52Z",
+   "first_tag_containing": "v1.32.0"
+  },
+  "126721": {
+   "changelog_sections": [
+    "v1.31.1"
+   ],
+   "milestone": "v1.31",
+   "base": "release-1.31",
+   "merged_at": "2024-08-22T08:22:31Z",
+   "first_tag_containing": "v1.31.1"
+  },
+  "129713": {
+   "changelog_sections": [
+    "v1.33.0",
+    "v1.33.0-rc.0"
+   ],
+   "milestone": "v1.33",
+   "base": "master",
+   "merged_at": "2025-03-20T03:12:40Z",
+   "first_tag_containing": "v1.33.0"
+  },
+  "136673": {
+   "changelog_sections": [],
+   "milestone": "v1.36",
+   "base": "master",
+   "merged_at": "2026-02-04T17:12:33Z",
+   "first_tag_containing": "v1.36.0"
+  },
+  "121046": {
+   "changelog_sections": [
+    "v1.29.0",
+    "v1.29.0-alpha.3"
+   ],
+   "milestone": "v1.29",
+   "base": "master",
+   "merged_at": "2023-11-01T00:50:59Z",
+   "first_tag_containing": "v1.29.0"
+  },
+  "124383": {
+   "changelog_sections": [
+    "v1.31.0",
+    "v1.31.0-alpha.1"
+   ],
+   "milestone": "v1.31",
+   "base": "master",
+   "merged_at": "2024-04-19T00:42:20Z",
+   "first_tag_containing": "v1.31.0"
+  },
+  "129653": {
+   "changelog_sections": [
+    "v1.33.0",
+    "v1.33.0-alpha.2"
+   ],
+   "milestone": "v1.33",
+   "base": "master",
+   "merged_at": "2025-02-13T16:42:20Z",
+   "first_tag_containing": "v1.33.0"
+  },
+  "115075": {
+   "changelog_sections": [],
+   "milestone": "v1.27",
+   "base": "master",
+   "merged_at": "2023-03-15T02:26:14Z",
+   "first_tag_containing": "v1.27.0"
+  },
+  "116516": {
+   "changelog_sections": [
+    "v1.29.0",
+    "v1.29.0-alpha.3"
+   ],
+   "milestone": "v1.29",
+   "base": "master",
+   "merged_at": "2023-11-01T02:52:25Z",
+   "first_tag_containing": "v1.29.0"
+  },
+  "122047": {
+   "changelog_sections": [
+    "v1.31.0",
+    "v1.31.0-alpha.3"
+   ],
+   "milestone": "v1.31",
+   "base": "master",
+   "merged_at": "2024-06-28T08:00:20Z",
+   "first_tag_containing": "v1.31.0"
+  },
+  "125021": {
+   "changelog_sections": [
+    "v1.31.0",
+    "v1.31.0-alpha.3"
+   ],
+   "milestone": "v1.31",
+   "base": "master",
+   "merged_at": "2024-06-30T15:53:26Z",
+   "first_tag_containing": "v1.31.0"
+  },
+  "128971": {
+   "changelog_sections": [
+    "v1.33.0",
+    "v1.33.0-alpha.1"
+   ],
+   "milestone": "v1.33",
+   "base": "master",
+   "merged_at": "2025-01-22T19:12:45Z",
+   "first_tag_containing": "v1.33.0"
+  }
+ },
+ "gates": {
+  "DisableAllocatorDualWrite": {
+   "doc": true,
+   "code": {
+    "v1.31.0": {
+     "default": false,
+     "locked": false
+    },
+    "v1.31.1": {
+     "default": false,
+     "locked": false
+    },
+    "v1.32.0": {
+     "default": false,
+     "locked": false
+    },
+    "v1.33.0": {
+     "default": false,
+     "locked": false
+    }
+   }
+  },
+  "DisableNodeKubeProxyVersion": {
+   "doc": true,
+   "code": {
+    "v1.31.0": {
+     "default": true,
+     "locked": false
+    },
+    "v1.31.1": {
+     "default": false,
+     "locked": false
+    },
+    "v1.32.0": {
+     "default": false,
+     "locked": false
+    },
+    "v1.33.0": {
+     "default": true,
+     "locked": false
+    }
+   }
+  },
+  "KubeProxyIPVS": {
+   "doc": true,
+   "code": {
+    "v1.31.0": null,
+    "v1.31.1": null,
+    "v1.32.0": null,
+    "v1.33.0": null
+   }
+  },
+  "MultiCIDRRangeAllocator": {
+   "doc": true,
+   "code": {
+    "v1.31.0": null,
+    "v1.31.1": null,
+    "v1.32.0": null,
+    "v1.33.0": null
+   }
+  },
+  "MultiCIDRServiceAllocator": {
+   "doc": true,
+   "code": {
+    "v1.31.0": {
+     "default": false,
+     "locked": false
+    },
+    "v1.31.1": {
+     "default": false,
+     "locked": false
+    },
+    "v1.32.0": {
+     "default": false,
+     "locked": false
+    },
+    "v1.33.0": {
+     "default": true,
+     "locked": false
+    }
+   }
+  },
+  "NFTablesProxyMode": {
+   "doc": true,
+   "code": {
+    "v1.31.0": {
+     "default": true,
+     "locked": false
+    },
+    "v1.31.1": {
+     "default": true,
+     "locked": false
+    },
+    "v1.32.0": {
+     "default": true,
+     "locked": false
+    },
+    "v1.33.0": {
+     "default": true,
+     "locked": true
+    }
+   }
+  },
+  "PreferSameTrafficDistribution": {
+   "doc": true,
+   "code": {
+    "v1.31.0": null,
+    "v1.31.1": null,
+    "v1.32.0": null,
+    "v1.33.0": {
+     "default": false,
+     "locked": false
+    }
+   }
+  },
+  "RelaxedServiceNameValidation": {
+   "doc": true,
+   "code": {
+    "v1.31.0": null,
+    "v1.31.1": null,
+    "v1.32.0": null,
+    "v1.33.0": null
+   }
+  },
+  "ServiceTrafficDistribution": {
+   "doc": true,
+   "code": {
+    "v1.31.0": {
+     "default": true,
+     "locked": false
+    },
+    "v1.31.1": {
+     "default": true,
+     "locked": false
+    },
+    "v1.32.0": {
+     "default": true,
+     "locked": false
+    },
+    "v1.33.0": {
+     "default": true,
+     "locked": true
+    }
+   }
+  },
+  "StrictIPCIDRValidation": {
+   "doc": true,
+   "code": {
+    "v1.31.0": null,
+    "v1.31.1": null,
+    "v1.32.0": null,
+    "v1.33.0": {
+     "default": false,
+     "locked": false
+    }
+   }
+  },
+  "TopologyAwareHints": {
+   "doc": true,
+   "code": {
+    "v1.31.0": {
+     "default": true,
+     "locked": false
+    },
+    "v1.31.1": {
+     "default": true,
+     "locked": false
+    },
+    "v1.32.0": {
+     "default": true,
+     "locked": false
+    },
+    "v1.33.0": {
+     "default": true,
+     "locked": true
+    }
+   }
+  }
+ },
+ "gate_doc_code_conflicts": [
+  {
+   "gate": "MultiCIDRServiceAllocator",
+   "tag": "v1.33.0",
+   "code_default_locked": [
+    true,
+    false
+   ],
+   "doc_default_locked": [
+    true,
+    true
+   ]
+  }
+ ],
+ "missing_fields": {
+  "published_at": {
+   "changelog": 6,
+   "license": 1
+  },
+  "updated_at": {
+   "gate_code": 7,
+   "proxy_code": 1,
+   "license": 1,
+   "pr_review": 761
+  },
+  "license": {
+   "issue": 12,
+   "issue_comment": 767,
+   "pull_request": 15,
+   "pr_comment": 270,
+   "pr_review_comment": 1043,
+   "pr_review": 761
+  }
+ }
+}
