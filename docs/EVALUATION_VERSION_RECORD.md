@@ -21,7 +21,7 @@
 | 파일 | SHA-256 | 바이트 |
 |---|---|---|
 | `research/evaluation/PILOT_QUESTIONS_CORRECTION_PROPOSAL.md` | `64a3f0bfbb2d187d992e78b7692e4fe9fcf00e807340d7960f365e227242cb0c` | 9,638 |
-| `research/TECHNICAL_DECISION_v2_ERRATA.md` | `b96ad8a2eb459f8b2cfa703684fa5dbeee4ce8d2962d8a859b39546b5368b480` | 5,369 |
+| `research/TECHNICAL_DECISION_v2_ERRATA.md` | `eca2cac85e76226d47f995a49b1100f43909543ee6e5e793ff0bae1ef1c85977` | 8,123 |
 
 정오표는 변경 이력이 쌓이는 문서라 E-06을 더하며 해시를 갱신했다. 이전 해시: 6b0209583e3e3c33578d5894ea417fa44f48950fd0096001125925a7c460ddc6 (2,070바이트). E-07 추가 전: f41b77a2d246d4338d900a57121cca0f8c269cdca16d284c3998397764c6399b (2,766바이트).
 
@@ -220,7 +220,7 @@ cd /home/shin/projects/graphrag && .venv/bin/python -m pytest tests/test_evaluat
 | 필요 순위 | 놓친 요소가 다 들어오려면 그 방법의 후보에서 몇 위까지 필요한지 |
 
 - **C1에는 `LEX`가 나오지 않는다.** dense가 전체 passage의 순위를 매겨 모두 후보이기 때문이다. 어휘 불일치 정도는 `needed_rank`로 본다.
-- 결정 문서 8.2의 "무효 근거 비율"은 계산하지 않는다(E1에서 정의를 정하지 않음). 9.5의 판정은 E2 결과용이라 자동화하지 않는다.
+- 결정 문서 8.2의 "무효 근거 비율"은 계산하지 않는다(E1에서 정의를 정하지 않음). 9.5의 판정은 `score.py`가 하지 않는다(6.12의 `verdict.py`).
 - 실행: `python -m experiments.scoring.score --questions <정답> --runs <결과>... --out <보고서>`
 - 지어낸 정답으로 C1~C4 전체 흐름을 확인했다. **평가 문항은 아직 실행하지 않았다.**
 
@@ -238,6 +238,85 @@ cd /home/shin/projects/graphrag && .venv/bin/python -m pytest tests/test_evaluat
 - 가상 질문 4개와 가상 정답으로 다섯 방법과 채점기를 실행했다: 예산 초과 0건, 채점기 AND/OR 판정과 별도 재계산의 불일치 0건.
 - 해시 표에 없는 검색 코드(`hybrid.py`, `context.py`, `filters.py`, `terms.py`, `run_c1.py`, `run_c2.py`)는 이 내용을 담은 git 커밋으로 고정한다.
 - `docs/PILOT_DATA_COLLECTION_REPORT.md`는 평가 문항의 정답 내용이 있어 커밋하지 않는다.
+
+### 6.11 보조 지표: 사실 블록 회수 (2026-12-22, **E1 결과를 본 뒤 추가**, E2 실행 전)
+
+| 파일 | SHA-256 | 바이트 |
+|---|---|---|
+| `research/evaluation/FACT_CLAIMS_v1.json` | `57b2354071329a717e530cc54a86f8bde9be7f32a759f4fc2bb62c16e9fb47cb` | 829 |
+| `experiments/scoring/fact_recall.py` | `666b3c86b8be42d27fec5bacfc552eab6609793115e62578b0a5f571c0f728a9` | 6,802 |
+
+주 지표(`element_recall`)와 `score.py`, 정답, 검색 설정은 바꾸지 않았다.
+
+| 항목 | 규칙 |
+|---|---|
+| 대상 요소 | 확정 정답(v7)이 게이트 문서나 태그 코드를 **단독 근거**로 인정한 요소. 17개 중 5개이며 시험이 목록을 대조한다 |
+| 인정 | 사실 블록의 한 줄이 같은 게이트·버전에 대해 요소의 기본값(요소가 말하면 단계도)과 같을 때 |
+| 인정하지 않음 | 예산에 잘린 줄, 같은 버전에 다른 값을 말하는 줄이 함께 있을 때(`conflict`) |
+| 보고 | `fact_recall`(사실만), `text_or_fact_recall`(원문 또는 사실)을 주 지표 옆에 적는다 |
+
+- 사실 블록을 넣는 방법은 C3뿐이라 **C3만 값이 오를 수 있다.** 이 지표로 우열이나 결정 문서 9.5를 판정하지 않는다.
+- 게이트 상태가 아닌 사실(PR의 릴리스, KEP 관계)은 세지 않는다. 단독으로 답이 되는 요소가 없다.
+- 실행: `python -m experiments.scoring.fact_recall --questions <정답> --claims <기준표> --runs <결과>... --out <보고서>`
+
+### 6.12 E2 판정 규칙 (2026-12-22, **E1 결과를 본 뒤 보완**, E2 실행 전)
+
+| 파일 | SHA-256 | 바이트 |
+|---|---|---|
+| `experiments/scoring/verdict.py` | `af8d4747cf93691320ec23c6d329bba56dc5756cedbc889d49162bab9049059f` | 4,253 |
+
+결정 문서 9.5를 정오표 E-12로 보완했다. E2의 4000 토큰 결과에 위에서부터 차례로 적용하고, 처음 맞는 하나를 쓴다. 대상은 M1·M3·M6·M10이다.
+
+| 순서 | 조건 | 판정 | 다음 행동 |
+|---|---|---|---|
+| 1 | C1, C2, C3 중 하나가 4문항의 요소를 모두 회수 | `EASY` | 더 어려운 D 유형 확인. 못 만들면 KG-RAG와 H2 중심으로 전환 |
+| 2 | C1~C3 중 하나라도 놓친 문항이 2개 미만이거나, 셋이 모두 놓친 요소가 없음 | `UNDECIDED` | D 유형을 10개로 늘려 다시 확인 |
+| 3 | 셋이 모두 놓친 요소를 C4가 하나 이상 **회수** | `ROOM` | 9.3의 나머지 기준을 채우면 데이터셋 확정 |
+| 4 | C4가 회수하지 못했지만 그 요소의 **절반 이상이 C4 후보에 있음** (추가) | `RANKING` | **확정 보류.** D 유형을 10개로 늘려 새 문항에서 순위 방식을 비교 |
+| 5 | 그 밖 | `LINK` | 링크 규칙을 보완해 한 번 재시험 |
+
+- C4-1과 C4-2는 따로 센다. 어느 하나라도 조건을 채우면 된다.
+- **C4가 C1로 대체된 문항은 도달로 세지 않는다.** 그때의 후보는 전체 passage라 링크로 닿은 것이 아니다.
+- 원문의 "그 요소 중 하나 이상"은 C1~C3이 **모두** 놓친 요소로 읽었다(평가 기준 5.2의 링크 도달과 같은 정의).
+- C3의 사실 블록(6.11)은 판정에 넣지 않는다. M2를 놓친 방법이 있으면 판정 전에 검색 설정을 확인하라는 경고만 낸다.
+- 이슈→PR 연결률 70% 기준은 이 코드가 확인하지 않는다. `ROOM`이어도 따로 채워야 한다.
+- E1 보고서를 넣으면 판정이 아니라 참고라고 표시한다.
+- **아직 정하지 않은 것:** 10문항으로 늘린 뒤의 판정 기준. 위 표의 "2문항"은 4문항일 때의 값이다. 새 문항을 실행하기 전에 정한다.
+- 실행: `python -m experiments.scoring.verdict --report <채점 보고서 JSON>`
+
+### 6.13 E2 실행 전 고정 (2026-12-22, E2 평가 문항 실행 전)
+
+| 파일 | SHA-256 | 바이트 |
+|---|---|---|
+| `data/manifests/kubernetes_e2.jsonl` | `abff0be30ea250dec17f86ee90451bd38507eab444070e25b755a217c58f26c7` | 2,019,362 |
+| `data/manifests/e1_files.sha256` | `b237984e3e86f11d0cc0b08caf259f3138acdd9481a3d42028dadd68d6edcccf` | 54,211 |
+| `data/processed/e2/passages_v2.jsonl` | `a182e5ed6609490ec7eeac3f3540317c57584706eb796486a9a478018c385123` | 7,803,227 |
+| `data/processed/e2/embeddings_v2_bge-m3.npz` | `1b3650e136186c4debc4fbde95f76ab0d6ff1e36d9378a05d67a74c6abbf13dc` | 28,102,582 |
+| `data/processed/e2/embeddings_v2_bge-m3.json` | `b2588956b231c1805dc9ad8db30afd5d1eb2b65644efeb1d6ccc10cd520f4158` | 680 |
+| `data/processed/e2/graph_v1.json` | `5388f1292159261a3e050782c0684a36a01c3cdba63f4fd8f6d2564fec069efe` | 219,110 |
+| `data/processed/e2/general_words.txt` | `ab31be0bb6fa9c03df5e9b84de6c4777ed46f64b101860d82087a29b780ee0a3` | 1,577 |
+| `research/evaluation/E2_TERMS_REFERENCE.jsonl` | `4caa4eac5ee68426ce5e6656e3c5e101e0a75724906dd7c18c567f7cb5b591cd` | 52,308 |
+| `experiments/e2/corpus.py` | `c2f2359297989757ab1b52448bf8c872aab9c228097931129daa23568b42112d` | 2,903 |
+| `experiments/e2/run.py` | `02fdc0923bcabb12eacbb4aa3c27b27c7978683469c34843ef19303ab8fabd5d` | 2,332 |
+| `experiments/e2/collect.py` | `282811932be26381d707957aee3c45e30a2f1ef04eb08cead22937009723a92e` | 4,438 |
+| `experiments/e2/checks.py` | `184c612aec2992fa323a74803e450ad78e07de446d1c6f8aac6aa6ae743bbbfc` | 5,760 |
+| `experiments/e2/overlap.py` | `d674041abf793d26d5a978c019658c5e964f58b5e75640a1d4c75461e1557b4a` | 4,891 |
+| `experiments/e2/terms_reference.py` | `786049f95d365fbbd9f85d5b51108e5e20ea97b418d7eaa08adfade3cff0e50b` | 2,355 |
+
+| 방법 | config_hash (앞 16자) |
+|---|---|
+| C1 | 0c320c70a4eb6460 |
+| C2 | dc11ab185953e9c4 |
+| C3 | ba4d92fb3d7e09b8 |
+| C4-1 | e8cf9d583334c61c |
+| C4-2 | 9ecf046fede9ee10 |
+
+- 문항과 정답은 E1과 같은 v7이다(6.1). `src/`는 커밋 `ec5d4dd`와 같고, 설정에서 달라진 것은 `passages_sha256`, `dense_sha256`, `graph_version`뿐이다(`checks configs`로 확인).
+- passage 6,416개(E1의 4,413개는 내용까지 그대로, 새것 2,003개). `graph_version` `6b43a9d63be3279805b7253cc9adb870d4533e3ad721a5952a323d6495f6f2b8`.
+- 같은 실행 틀에 E1 자료를 넣으면 E1의 passage, 벡터, 그래프, `config_hash`가 그대로 나온다.
+- 가상 질문 2개와 가상 정답으로 다섯 방법, 채점, 보조 지표를 실행했다: 예산 초과 0건, LLM 호출 0회, AND/OR 판정 정상. 용어가 없는 질문에서 C2와 C3는 C1으로 대체됐다. E2 결과를 E1 코퍼스로 채점하면 거부된다.
+- 참고 실행(E-13)은 `E2_TERMS_REFERENCE.jsonl`로 C2와 C3만 한다. v7과 다른 것은 M1의 `terms`뿐이다. **`terms`는 `config_hash`에 들어가지 않으므로** 결과를 별도 폴더에 두어 본 실행과 구분한다.
+- 절차와 완료 기준: `docs/E2_EXECUTION_PLAN.md`
 
 ## 7. 청킹 규칙 수정 뒤 후보 버전 (C-2, 2026-12-22, 정답 passage 검토 전)
 

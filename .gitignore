@@ -24,3 +24,7 @@ data/processed/e1/passages*.jsonl
 data/processed/e1/embeddings*.npz
 # 검색 결과에는 원문이 들어가 passage 파일처럼 올리지 않는다
 data/processed/e1/runs/
+# E2도 같은 이유로 막는다. 규칙을 e1과 e2에 따로 쓴 것은 커밋된 e1 파일의 추적 상태를 건드리지 않기 위해서다
+data/processed/e2/passages*.jsonl
+data/processed/e2/embeddings*.npz
+data/processed/e2/runs/
