@@ -1,4 +1,4 @@
-# 인수인계 (2026-12-22 갱신, E2 평가 실행 직전)
+# 인수인계 (2026-12-22 갱신, E2 준비 커밋 완료, E2 평가 실행 승인 대기)
 
 새 세션이나 다른 모델이 대화 기록 없이 이어서 작업하기 위한 문서다. 자세한 내용은 적힌 파일과 절을 읽는다.
 줄임: **기록** = `docs/EVALUATION_VERSION_RECORD.md`, **계획** = `docs/E2_EXECUTION_PLAN.md`, **참고자료/** = `/mnt/c/Users/ASUS/Desktop/graphrag/research/`(읽기 전용)
@@ -10,7 +10,7 @@
 | 순서 | 파일 | 읽을 곳 |
 |---|---|---|
 | 1 | `CLAUDE.md` | 전체 (프로젝트 규칙) |
-| 2 | 이 문서 | 전체 |
+| 2 | 이 문서 | 전체. 새 세션은 3절의 "시작할 때 확인"부터 한다 |
 | 3 | 계획 | 8절(순서, 진행 상황), 9~11절(분석, 판정, 멈추는 조건) |
 | 4 | 기록 | 6.12(판정 규칙), 6.13(E2 고정 값) |
 | 작업할 때 | `docs/E1_RESULTS_REPORT.md` | E2와 비교할 때 1, 3, 7절 |
@@ -30,7 +30,7 @@
 | 정답 | **v7 유지 확정.** 새 문서의 `KEP6032-README#005`는 버전이 없어 근거에서 제외 | `research/evaluation/E2_GOLD_OVERLAP_REVIEW.md` 첫 절, 정오표 E-14 |
 | E2 파일 14개 해시 고정 | 완료 | 기록 6.13 |
 | 가상 질문 사전 점검, 시험 129개 | 통과, **사용자 승인함** | 기록 6.13 |
-| 커밋 | **안 함.** 평가 실행 전에 필요 | 3절 |
+| 커밋 | 완료. 브랜치 `feat/e2-preparation`, 커밋 `1f3b09d`(25개). **push 안 함** | 3절 |
 | E2 평가 문항 실행 | **안 함** | 4절 |
 | 이슈→PR 연결률 측정 | **안 함** | 6절 |
 
@@ -59,23 +59,45 @@ LLM 호출과 API 비용은 지금까지 0이다. 데이터셋(Kubernetes SIG Ne
 
 ## 2. 다음 작업 순서
 
-1. 사용자 승인을 받아 커밋한다(3절).
-2. 사용자 승인을 받아 E2 본 평가 2회와 참고 실행을 한다(4절).
+0. ~~커밋(3절)~~ 완료: `1f3b09d`. 계획 8절 "진행 상황"의 0, 8단계에 적힌 "커밋 승인 대기"는 이 커밋으로 끝났다(계획 문서는 고치지 않았다).
+1. 3절의 "시작할 때 확인"을 한다. 다르면 멈추고 보고한다.
+2. **사용자 승인을 받아** E2 본 평가 2회와 참고 실행을 한다(4절). 계획 8절의 9단계다.
 3. 채점, 독립 재계산, 재현성 확인, 판정(5절) → `docs/E2_RESULTS_REPORT.md` 작성(계획 9절의 분석 항목)
 4. 사용자 승인을 받아 연결률을 측정한다(6절) → `docs/LINK_RATE_REPORT.md`
+5. 결과를 커밋할지, push와 PR을 할지는 그때 사용자에게 묻는다.
 
 ## 3. Git과 커밋
 
-- 브랜치 `main`, HEAD `69663ba` = `origin/main`(PR 2까지 병합됨). E1 실행 코드는 커밋 `ec5d4dd`. **새 브랜치를 먼저 만들고** push는 하지 않는다.
-- **커밋 대상 25개**
+### 현재 상태 (2026-12-22)
+
+- 브랜치 `feat/e2-preparation`(`main`에서 만듦). **push 안 함, PR 없음.** `main`과 `origin/main`은 `69663ba`(PR 2까지 병합) 그대로다. E1 실행 코드는 커밋 `ec5d4dd`.
+- 커밋 `1f3b09d` `feat: prepare E2 distractor corpus, fact-recall and verdict scoring` — 아래 25개. 비밀 값, 댓글 원문, 정답 문장이 없음을 커밋 직전에 다시 확인했다.
   - 수정 2: `.gitignore`, `docs/EVALUATION_VERSION_RECORD.md`
   - 문서 3: `docs/{E1_RESULTS_REPORT, E2_EXECUTION_PLAN, HANDOFF}.md`
   - 데이터 6: `data/manifests/{e1_files.sha256, kubernetes_e2.jsonl}`, `data/processed/e2/{embeddings_v2_bge-m3.json, general_words.txt, graph_v1.json, passage_stats_v2.json}`
   - 코드 8: `experiments/e2/`의 6개, `experiments/scoring/{fact_recall, verdict}.py`
   - 시험 6: `tests/e2/`의 4개, `tests/evaluation/test_{fact_recall, verdict}.py`
-- **제외:** `docs/PILOT_DATA_COLLECTION_REPORT.md`(정답 내용이 있어 커밋 금지). `git add -A`를 쓰지 말고 파일을 지정한다.
-- **`hello.py` 삭제는 사용자가 의도한 것이다. 복원하지 않는다.** 위 25개에는 넣지 않았으므로, 삭제를 함께 커밋할지는 커밋할 때 확인한다.
-- 25개에 비밀 값, 댓글 원문, 정답 문장이 없음을 확인했다. 그 뒤에 파일을 고치면 다시 확인한다.
+- 그다음 커밋: 이 문서만 갱신(`docs: update handoff after E2 preparation commit`). 해시는 `git log -2 --oneline`으로 본다.
+- **커밋하지 않고 작업 트리에 두는 것(의도한 상태):**
+  - `hello.py` 삭제(` D hello.py`). 사용자가 의도한 삭제다. **복원하지도, 커밋하지도 않는다.** 처리 방법은 사용자에게 묻는다.
+  - `docs/PILOT_DATA_COLLECTION_REPORT.md`(`??`). 정답 내용이 있어 **커밋 금지.**
+- 파일을 커밋할 때는 `git add -A`나 `git add .`를 쓰지 말고 파일을 지정한다. passage, 벡터, `data/processed/e2/runs/`는 `.gitignore`로 막혀 있다.
+
+### 시작할 때 확인 (새 세션, 몇 초면 끝남)
+
+```bash
+cd /home/shin/projects/graphrag
+export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 GIT_NO_LAZY_FETCH=1
+git branch --show-current; git log --oneline -3; git status --short   # 기대: feat/e2-preparation, 위 두 커밋, " D hello.py"와 "?? docs/PILOT_…"만
+git diff --stat ec5d4dd -- src/                                         # 기대: 출력 없음
+.venv/bin/python -m experiments.e2.checks e1                            # 기대: "문제 없음: e1" (E1 파일 378개)
+.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_evaluation_guard.py   # 기대: 2 passed
+```
+
+- 기록 6.13의 14개는 `sha256sum`으로 표와 비교한다. 2026-12-22 커밋 직전에 모두 일치했다(6.12의 `verdict.py`도).
+- Neo4j: 컨테이너 `neo4j` 켜져 있음, 노드 0개·관계 0개(2026-12-22 확인). C3 실행 전에 비어 있어야 한다.
+- `data/processed/e2/runs/`는 아직 없다. 있으면 누가 평가를 실행한 것이므로 멈추고 보고한다.
+- 시험 129개 전체는 다시 돌릴 필요가 없다(커밋한 파일이 마지막 통과 뒤 바뀌지 않았다). 파일을 고쳤을 때만 돌린다(8절).
 
 ## 4. E2 평가 실행
 
@@ -128,7 +150,7 @@ RUNS="$R/c1.jsonl $R/c2.jsonl $R/c3.jsonl $R/c4_1.jsonl $R/c4_2.jsonl"
 
 ## 8. 작업 규칙과 시험
 
-- `CLAUDE.md`를 따른다. 커밋, push, 평가 실행, 새 수집, 패키지 설치, 파일 삭제는 사용자 승인 뒤에 한다.
+- `CLAUDE.md`를 따른다. 커밋, push, 평가 실행, 새 수집, 패키지 설치, 파일 삭제는 사용자 승인 뒤에 한다. 평가 실행(4절)은 커밋 승인과 별도로 다시 승인받는다.
 - 비밀 값은 `.env`에만 있고 출력하지 않는다. passage, 벡터, 실행 결과, `research/`는 커밋하지 않는다.
 - 시험 129개: `.venv/bin/python -m pytest -q -p no:cacheprovider` (4절의 환경 변수 사용). `tests/embedding`(GPU), `tests/retrieval tests/graph`, `tests/e2`, 나머지로 나눠 동시에 돌리면 빠르다.
 
