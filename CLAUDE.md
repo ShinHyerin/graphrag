@@ -25,6 +25,20 @@
 - 파일 삭제나 대량 수정 전에는 먼저 묻는다.
 - 새 패키지를 설치하면 requirements.txt를 갱신한다.
 
+## Git 커밋 메시지
+- Conventional Commits를 따른다. 제목은 영어로 `type(scope): description`.
+- 제목과 본문 사이에 빈 줄을 넣는다.
+- 본문은 한글로 변경 내용, 변경 이유, 검증 결과를 적는다. **실제로 하지 않은 검증은 적지 않는다.**
+- 이 규칙 이전의 커밋 메시지와 이력은 바꾸지 않는다.
+
+```
+docs(evaluation): finalize link rate criteria
+
+* 이슈와 PR의 유효 연결 판정 기준 확정
+* 사람 검토 및 불확실한 연결 처리 규칙 명문화
+* 기존 평가 데이터와 고정 해시의 무결성 확인
+```
+
 ## 폴더 구조
 - docs/ 문서 · research/ 조사 메모 · papers/ 논문(PDF는 커밋 안 함)
 - data/raw/ 원본(커밋 안 함) · data/processed/ 가공 결과
