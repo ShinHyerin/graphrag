@@ -1,0 +1,14 @@
+{
+ "search_queries": [
+  "repo:kubernetes/kubernetes type:pr in:title,body \"enhancements/issues/{n}\"",
+  "repo:kubernetes/kubernetes type:pr in:title,body \"KEP-{n}\""
+ ],
+ "changelog_entry_unit": "top_level_bullet",
+ "gate_match": "ascii_word_case_sensitive",
+ "changelog_link": "url_only",
+ "changelog_duplicates": "once_per_pr",
+ "test_dir": "top_level_only",
+ "status": "confirmed",
+ "approved_by": "user",
+ "approved_on": "2026-12-23"
+}

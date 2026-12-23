@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR 검토</title>
+<style>
+:root { color-scheme: light dark; --line: #8886; --pick: #2563eb; }
+body { font: 16px/1.6 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.15rem; margin: 8px 0; }
+h2 { font-size: .9rem; margin: 16px 0 2px; opacity: .7; }
+p { margin: 2px 0; }
+pre { white-space: pre-wrap; word-break: break-all; border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin: 4px 0 0; font-size: .85rem; }
+.where { font-size: .85rem; }
+button, input, select, textarea { font: inherit; }
+button { padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--pick); border-color: var(--pick); color: #fff; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+textarea { width: 100%; box-sizing: border-box; min-height: 70px; }
+details { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; margin: 8px 0; }
+dt { font-weight: 600; } dd { margin: 0 0 6px; }
+progress { flex: 1; min-width: 120px; }
+#message { min-height: 1.6em; }
+[hidden] { display: none !important; }  /* .row의 flex가 hidden을 덮지 않게 */
+</style>
+</head>
+<body>
+<div class="row"><button id="prev">← 이전</button><button id="next">다음 →</button>
+<button id="todo">미판정으로</button><progress id="bar"></progress><span id="count"></span></div>
+<h1 id="heading"></h1>
+<p><a id="pr" target="_blank" rel="noreferrer">PR 원문 열기</a> · <a id="kep" target="_blank" rel="noreferrer">KEP 열기</a></p>
+<p id="title" class="where"></p>
+<p class="where">설명은 모델이 쓴 것이라 틀릴 수 있습니다. 코드와 PR 화면을 보고 직접 정하세요.</p>
+<h2>하는 일</h2><p id="does"></p>
+<h2>핵심 코드 (+ 추가, - 삭제)</h2><div id="code"></div>
+<h2>KEP와 이어지는 근거</h2><p id="link"></p>
+<h2>직접 확인</h2><p id="check"></p>
+<details><summary>용어 설명 (모든 건에 같음)</summary><dl id="terms"></dl></details>
+<details><summary>판정 코드의 뜻</summary><dl id="codes"></dl></details>
+<h2>판정</h2>
+<div class="row" id="verdicts"></div>
+<div class="row" id="reasons"></div>
+<label class="row" id="gaRow"><input type="checkbox" id="ga"> GA가 되며 게이트 확인 조건을 지운 것 때문에 이 판정을 골랐음</label>
+<h2>note (판단한 이유를 직접 적기)</h2><textarea id="note"></textarea>
+<div class="row"><label>reviewer <input id="reviewer" size="12"></label><label>reviewed_on <input id="day" type="date"></label></div>
+<div class="row"><button id="save">저장</button><button id="keep">임시 저장</button><button id="clear">판정 지우기</button></div>
+<p id="message" role="status"></p>
+<script>
+"use strict";
+const TOKEN = "{TOKEN}";
+const $ = id => document.getElementById(id);
+const CODES = {
+  V1: "그 KEP의 기능 코드나 API(설정 항목)를 더하거나 바꿈",
+  V2a: "기능 스위치(게이트)를 새로 더하기만 함",
+  V2b: "게이트 단계(alpha, beta, GA)만 바꿈. GA가 되며 확인 조건을 지우고 동작은 그대로 둔 것 포함",
+  R: "유효하지 않음. 아래에서 사유를 고름",
+  U: "정하지 못함"
+};
+const REASONS = {
+  R1: "KEP를 배경이나 관련 자료로 언급만 함",
+  R2: "생성 파일, 소유자 목록, 의존성만 바꿈",
+  R3: "번호나 이름이 우연히 같음",
+  R4: "기능이나 게이트를 되돌리거나 제거하기만 함",
+  R5: "이미 나온 기능의 버그만 고침"
+};
+const TERMS = {
+  "PR": "코드를 이렇게 바꾸자는 요청. 병합(merge)되면 원본에 반영됩니다.",
+  "KEP": "Kubernetes에 새 기능을 넣기 전에 쓰는 제안 문서.",
+  "diff": "바뀐 줄 목록. +는 추가된 줄, -는 삭제된 줄.",
+  "게이트 (feature gate)": "기능을 켜고 끄는 스위치. 코드에서는 FeatureGate.Enabled(...)로 확인합니다.",
+  "alpha / beta / GA": "기능의 성숙 단계. alpha는 시험(보통 꺼짐), beta는 검증 중, GA는 정식(항상 켜짐).",
+  "API / 필드": "사용자가 설정 파일에 적는 항목의 정의.",
+  "validation (검증)": "사용자가 적은 설정 값이 올바른지 검사하는 코드.",
+  "controller (컨트롤러)": "현재 상태를 원하는 상태에 맞추려고 계속 도는 프로그램.",
+  "apiserver": "모든 설정 요청을 받는 중앙 서버.",
+  "kubelet": "각 서버(노드)에서 컨테이너를 실행하는 프로그램.",
+  "Pod / Node": "Pod는 실행 단위(컨테이너 묶음), Node는 그것이 도는 서버.",
+  "Service": "여러 Pod를 하나의 주소로 묶어 주는 설정.",
+  "EndpointSlice / Endpoints": "Service 뒤에 있는 Pod 주소 목록.",
+  "kube-proxy": "Service 주소로 온 통신을 실제 Pod로 보내는 프로그램.",
+  "iptables / IPVS / nftables": "리눅스에서 통신을 다른 곳으로 돌리는 규칙 방식들.",
+  "dual-stack": "IPv4와 IPv6 주소를 함께 쓰는 것.",
+  "test / 시험": "코드가 맞게 동작하는지 확인하는 코드. 판정 대상의 기능 코드가 아닙니다."
+};
+let items = [], state = {}, today = "", index = 0, verdict = "", reason = "", dirty = false;
+
+async function api(path, body) {
+  const options = { headers: { "X-Token": TOKEN } };
+  if (body) { options.method = "POST"; options.body = JSON.stringify(body); }
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error((data.problems || ["요청 실패. 페이지를 새로 고치세요"]).join(" / "));
+  return data;
+}
+function say(text) { $("message").textContent = text; }
+function put(node, tag, text) { const child = document.createElement(tag); child.textContent = text; node.appendChild(child); return child; }
+function choices(box, names, current, pick) {
+  box.textContent = "";
+  for (const name of Object.keys(names)) {
+    const button = put(box, "button", name);
+    button.title = names[name];
+    button.setAttribute("aria-pressed", String(name === current));
+    button.onclick = () => { pick(name); dirty = true; paint(); };
+  }
+}
+function paint() {
+  choices($("verdicts"), CODES, verdict, name => { verdict = name; });
+  choices($("reasons"), verdict === "R" ? REASONS : {}, reason, name => { reason = name; });
+  if (verdict === "R") put($("reasons"), "span", reason ? REASONS[reason] : "사유를 고르세요");
+  else if (verdict) put($("reasons"), "span", CODES[verdict]);
+  const ga = verdict === "V2b" || verdict === "U";
+  $("gaRow").hidden = !ga;
+  if (!ga) $("ga").checked = false;
+}
+function form() {
+  return { verdict, exclude_reason: verdict === "R" ? reason : "", note: $("note").value,
+           reviewer: $("reviewer").value, reviewed_on: $("day").value, ga: $("ga").checked };
+}
+function progress() {
+  const done = items.filter(i => i.saved.verdict).length;
+  $("bar").max = items.length; $("bar").value = done;
+  $("count").textContent = `${index + 1}번째 · 판정 ${done}/${items.length}`;
+}
+function show(position) {
+  index = Math.max(0, Math.min(items.length - 1, position));
+  const item = items[index];
+  const values = state.drafts[item.review_id] || item.saved;
+  $("heading").textContent = `${item.review_id}  ${item.heading}`;
+  $("pr").href = item.pr_url + "/files"; $("kep").href = item.kep_url; $("title").textContent = item.pr_title;
+  for (const key of ["does", "link", "check"]) $(key).textContent = item[key];
+  $("code").textContent = "";
+  for (const line of item.code) {
+    put($("code"), "pre", `${line.change} ${line.text}`);
+    const where = put($("code"), "p", ""); where.className = "where";
+    const a = put(where, "a", `${line.file}:${line.line}`);
+    a.href = line.url; a.target = "_blank"; a.rel = "noreferrer";
+  }
+  verdict = values.verdict || ""; reason = values.exclude_reason || "";
+  $("note").value = values.note || ""; $("ga").checked = !!values.ga;
+  $("reviewer").value = values.reviewer || state.reviewer || "";
+  $("day").value = values.reviewed_on || today;
+  dirty = false; paint(); progress();
+  say(state.drafts[item.review_id] ? "임시 저장한 내용입니다. 아직 검토표에 반영되지 않았습니다."
+      : item.saved.verdict ? "검토표에 저장된 판정입니다." : "");
+  window.scrollTo(0, 0);
+}
+async function keepDraft() {
+  const id = items[index].review_id;
+  await api("/api/draft", { review_id: id, draft: form(), reviewer: $("reviewer").value });
+  state.drafts[id] = form(); state.reviewer = $("reviewer").value; dirty = false;
+}
+async function move(position) {
+  try {
+    if (dirty) await keepDraft();
+    show(position);
+    await api("/api/draft", { position: items[index].review_id });
+  } catch (error) { say(error.message); }
+}
+async function reload() {
+  const data = await api("/api/data");
+  items = data.items; state = data.state; today = data.today;
+}
+async function store(clear) {
+  const id = items[index].review_id;
+  try {
+    const result = await api("/api/save", { review_id: id, clear, ...form() });
+    if (!result.ok) { say("저장하지 않음: " + result.problems.join(" / ")); return; }
+    await reload(); show(items.findIndex(i => i.review_id === id));
+    say(clear ? "판정을 지웠습니다." : "검토표에 저장했습니다.");
+  } catch (error) { say("저장하지 못함: " + error.message); }
+}
+for (const [box, source] of [["terms", TERMS], ["codes", { ...CODES, ...REASONS }]])
+  for (const [name, text] of Object.entries(source)) { put($(box), "dt", name); put($(box), "dd", text); }
+for (const id of ["note", "reviewer", "day", "ga"]) $(id).addEventListener("input", () => { dirty = true; });
+$("prev").onclick = () => move(index - 1);
+$("next").onclick = () => move(index + 1);
+$("todo").onclick = () => {
+  const order = [...items.keys()].map(k => (index + 1 + k) % items.length);
+  const found = order.find(k => !items[k].saved.verdict);
+  if (found === undefined) say("모두 판정했습니다. 대화창에 '판정 완료'라고 알려 주세요."); else move(found);
+};
+$("save").onclick = () => store(false);
+$("keep").onclick = async () => {
+  try { await keepDraft(); say("임시 저장했습니다. 검토표에는 아직 반영되지 않았습니다."); }
+  catch (error) { say(error.message); }
+};
+$("clear").onclick = () => { if (confirm("이 건의 저장된 판정을 지울까요?")) store(true); };
+window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
+reload().then(() => show(Math.max(0, items.findIndex(i => i.review_id === state.position))))
+        .catch(error => say(error.message));
+</script>
+</body>
+</html>
