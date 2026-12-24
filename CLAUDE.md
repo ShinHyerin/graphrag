@@ -25,13 +25,27 @@
 - 파일 삭제나 대량 수정 전에는 먼저 묻는다.
 - 새 패키지를 설치하면 requirements.txt를 갱신한다.
 
+## Git 커밋 메시지
+- Conventional Commits를 따른다. 제목은 영어로 `type(scope): description`.
+- 제목과 본문 사이에 빈 줄을 넣는다.
+- 본문은 한글로 변경 내용, 변경 이유, 검증 결과를 적는다. **실제로 하지 않은 검증은 적지 않는다.**
+- 이 규칙 이전의 커밋 메시지와 이력은 바꾸지 않는다.
+
+```
+docs(evaluation): finalize link rate criteria
+
+* 이슈와 PR의 유효 연결 판정 기준 확정
+* 사람 검토 및 불확실한 연결 처리 규칙 명문화
+* 기존 평가 데이터와 고정 해시의 무결성 확인
+```
+
 ## 폴더 구조
 - docs/ 문서 · research/ 조사 메모 · papers/ 논문(PDF는 커밋 안 함)
 - data/raw/ 원본(커밋 안 함) · data/processed/ 가공 결과
 - experiments/ 실험 · src/ 소스 · tests/ 테스트
 
 ## 참고 자료 (읽기 전용, git에 올리지 않음)
-- 위치: /mnt/c/Users/ASUS/Desktop/graphrag/research/
+- 위치: <로컬 참고 자료 폴더>/
 - 내용: 채용시장 분석 보고서, 데이터셋 선정 타당성 분석, Aside 원자료(graphrag_jobs_data.json 등), 진행 가이드
 - 읽기만 한다. 수정·이동·삭제하지 않고, 프로젝트 폴더로 복사하지 않는다.
 - 프로젝트 저장소의 research/ 폴더 내용도 커밋하지 않는다 (.gitignore로 막음, .gitkeep만 예외).

@@ -166,7 +166,7 @@ Unsloth 문서의 QLoRA 최소 VRAM은 3B 3.5 GB, 8B 6 GB이며 "절대 최소�
 - WSL RAM 7.4 GiB가 먼저 걸릴 수 있음. 7.8B 원본 가중치는 16bit 기준 약 16 GB로 계산되어, 로드·병합 때 부족할 수 있음
 
 ### D. Ollama와 Hugging Face 환경 분리 — 가능
-- 현재 Ollama는 Windows에서 실행되고 모델은 `C:\Users\ASUS\.ollama`에 있음. 학습 환경은 WSL에 따로 만들 수 있음
+- 현재 Ollama는 Windows에서 실행되고 모델은 `C:\Users\<사용자>\.ollama`에 있음. 학습 환경은 WSL에 따로 만들 수 있음
 - 권장: 앱용 `.venv`와 학습용 `.venv-train`을 분리 (버전 제한이 앱 환경에 번지지 않게). `.gitignore` 추가 필요
 - 공유 자원: GPU VRAM, 호스트 RAM, C: 드라이브 여유 공간
 - Ollama의 GGUF 파일은 학습 원본으로 쓰지 않고 Hugging Face 원본 가중치를 따로 받는 것이 일반적 (일반 지식)
@@ -202,7 +202,7 @@ RAG / GraphRAG 파이프라인
 ## 후속 작업 (승인 후 진행)
 
 ### 먼저 해결할 것
-1. WSL → Windows Ollama 접속: `C:\Users\ASUS\.wslconfig`를 새로 만들어 `networkingMode=mirrored`를 설정함 (사용자 승인, **아직 적용·검증 전**)
+1. WSL → Windows Ollama 접속: `C:\Users\<사용자>\.wslconfig`를 새로 만들어 `networkingMode=mirrored`를 설정함 (사용자 승인, **아직 적용·검증 전**)
    - 적용: PowerShell에서 `wsl --shutdown` 후 WSL 다시 열기
    - 확인: Ollama 실행 후 WSL에서 `curl http://localhost:11434/api/version`, Docker Desktop 실행 후 `python src/check_connection.py`
    - 되돌리기: `.wslconfig` 파일 삭제 후 `wsl --shutdown`

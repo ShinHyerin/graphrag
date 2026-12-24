@@ -69,15 +69,15 @@
 ## 5. 다시 만드는 방법
 
 ```bash
-cd /home/shin/projects/graphrag && .venv/bin/python -m src.chunking.release_dates
+cd <프로젝트 폴더> && .venv/bin/python -m src.chunking.release_dates
 ```
 
 ```bash
-cd /home/shin/projects/graphrag && .venv/bin/python -m src.chunking.build
+cd <프로젝트 폴더> && .venv/bin/python -m src.chunking.build
 ```
 
 ```bash
-cd /home/shin/projects/graphrag && .venv/bin/python -m pytest -q
+cd <프로젝트 폴더> && .venv/bin/python -m pytest -q
 ```
 
 테스트 42개 통과 (근거 구간이 passage 안에 있는지, 기록한 해시와 파일이 같은지 포함).

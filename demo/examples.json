@@ -1,0 +1,11 @@
+[
+ {"id": "D1", "kind": "단일 사실",
+  "question": "In the NodeLocal DNS Cache proposal, which protocol can connections from the local caching agent to kube-dns be upgraded to, and what problem does that avoid?",
+  "ko": "NodeLocal DNS Cache 제안에서 로컬 캐시 에이전트와 kube-dns 사이의 연결은 어떤 프로토콜로 올릴 수 있고, 그러면 어떤 문제를 피하나?"},
+ {"id": "D2", "kind": "관계를 따라가야 하는 질문",
+  "question": "The proposal that removed transient node predicates from the cloud controller manager's service controller was followed by a bug fix that put one predicate back. What did the proposal change, for which Services did the fix restore the readiness check, and why?",
+  "ko": "클라우드 컨트롤러의 서비스 컨트롤러에서 일시적인 노드 조건을 없앤 제안이 있고, 그 뒤 조건 하나를 되돌린 버그 수정이 있었다. 제안은 무엇을 바꿨고, 수정은 어떤 Service에 readiness 검사를 되살렸으며, 이유는 무엇인가?"},
+ {"id": "D3", "kind": "데이터에 없는 질문",
+  "question": "What is the kubelet's default value for the maximum number of Pods that can run on one node?",
+  "ko": "kubelet이 노드 하나에서 실행할 수 있는 최대 Pod 수의 기본값은 얼마인가?"}
+]

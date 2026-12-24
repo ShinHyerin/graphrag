@@ -66,13 +66,13 @@
 | `pytest.ini` | 시험 경로, `model` 표시 |
 
 ```bash
-cd /home/shin/projects/graphrag && .venv/bin/python -m pytest -q
+cd <프로젝트 폴더> && .venv/bin/python -m pytest -q
 ```
 
 결과: **30개 통과** (기존 수집 시험 19개 포함).
 
 ```bash
-cd /home/shin/projects/graphrag && .venv/bin/python -m src.embedding.benchmark
+cd <프로젝트 폴더> && .venv/bin/python -m src.embedding.benchmark
 ```
 
 ## 6. 데이터·평가 주의사항
