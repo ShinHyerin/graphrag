@@ -1,0 +1,49 @@
+{
+ "max_tokens": 512,
+ "tokenizer": "BAAI/bge-m3@5617a9f61b",
+ "passages": 14915,
+ "tokens_total": 4206794,
+ "tokens_median": 282,
+ "tokens_max": 512,
+ "under_20_tokens_body": 1075,
+ "sources": 2587,
+ "passages_by_type": {
+  "changelog": 8917,
+  "gate_code": 41,
+  "gate_doc": 39,
+  "issue": 87,
+  "issue_comment": 758,
+  "kep_metadata": 64,
+  "kep_readme": 2650,
+  "pr_comment": 204,
+  "pr_review": 40,
+  "pr_review_comment": 1054,
+  "proxy_code": 8,
+  "pull_request": 1053
+ },
+ "tokens_by_type": {
+  "changelog": 3262159,
+  "gate_code": 3904,
+  "gate_doc": 6349,
+  "issue": 27601,
+  "issue_comment": 117742,
+  "kep_metadata": 18125,
+  "kep_readme": 517174,
+  "pr_comment": 17284,
+  "pr_review": 2034,
+  "pr_review_comment": 106895,
+  "proxy_code": 3788,
+  "pull_request": 123739
+ },
+ "excluded_records": {
+  "boilerplate:changelog": 3059,
+  "boilerplate:kep_readme": 461,
+  "boilerplate:pull_request": 100,
+  "bot:issue_comment": 50,
+  "bot:pr_comment": 71,
+  "empty:pr_review": 721,
+  "license": 3,
+  "not_collected": 1
+ },
+ "passages_sha256": "8c3120642b8eefc311f06b8f905980bb6d92adf6f05d2f118b06673ae454c82e"
+}

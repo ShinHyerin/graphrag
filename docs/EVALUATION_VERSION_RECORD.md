@@ -27,7 +27,7 @@
 
 ## 3. 보존한 원본 (수정하지 않음)
 
-`참고자료/` = `/mnt/c/Users/ASUS/Desktop/graphrag/research/`
+`참고자료/` = `<로컬 참고 자료 폴더>/`
 
 | 파일 | SHA-256 | 바이트 |
 |---|---|---|
@@ -42,7 +42,7 @@
 ## 4. 확인 방법
 
 ```bash
-cd /home/shin/projects/graphrag && .venv/bin/python -m pytest tests/test_evaluation_guard.py -q
+cd <프로젝트 폴더> && .venv/bin/python -m pytest tests/test_evaluation_guard.py -q
 ```
 
 `research/`의 파일이 1절·2절의 해시와 다르면 시험이 실패한다.

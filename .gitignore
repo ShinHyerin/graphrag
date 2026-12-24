@@ -7,6 +7,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
+# Windows에서 복사한 파일에 따라오는 출처 표시
+*:Zone.Identifier
 data/raw/
 papers/*.pdf
 # 원본 데이터: 실수로 복사돼도 커밋되지 않게 이름으로 막음
@@ -28,3 +30,7 @@ data/processed/e1/runs/
 data/processed/e2/passages*.jsonl
 data/processed/e2/embeddings*.npz
 data/processed/e2/runs/
+# E3도 같은 이유로 막는다
+data/processed/e3/passages*.jsonl
+data/processed/e3/embeddings*.npz
+data/processed/e3/runs/

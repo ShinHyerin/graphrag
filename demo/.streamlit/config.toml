@@ -1,0 +1,15 @@
+# streamlit run demo/app.py 를 실행하면 이 파일이 함께 읽힌다
+[server]
+# 이 PC에서만 연다. 기본값은 같은 네트워크의 다른 기기에도 열린다
+address = "127.0.0.1"
+headless = true
+# torch 폴더까지 감시하느라 느려지고 오류 로그가 쌓여서 끈다
+fileWatcherType = "none"
+
+[browser]
+# 사용 통계를 외부로 보내지 않는다
+gatherUsageStats = false
+
+[client]
+# 외부에 올리는 Deploy 버튼을 숨긴다
+toolbarMode = "viewer"

@@ -45,7 +45,7 @@ docs(evaluation): finalize link rate criteria
 - experiments/ 실험 · src/ 소스 · tests/ 테스트
 
 ## 참고 자료 (읽기 전용, git에 올리지 않음)
-- 위치: /mnt/c/Users/ASUS/Desktop/graphrag/research/
+- 위치: <로컬 참고 자료 폴더>/
 - 내용: 채용시장 분석 보고서, 데이터셋 선정 타당성 분석, Aside 원자료(graphrag_jobs_data.json 등), 진행 가이드
 - 읽기만 한다. 수정·이동·삭제하지 않고, 프로젝트 폴더로 복사하지 않는다.
 - 프로젝트 저장소의 research/ 폴더 내용도 커밋하지 않는다 (.gitignore로 막음, .gitkeep만 예외).

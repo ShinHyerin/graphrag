@@ -11,3 +11,5 @@ huggingface-hub==1.33.0
 numpy==2.4.6
 bm25s==0.3.15
 pytest==9.1.1
+# 답변 생성 데모 화면(demo/app.py). 검색과 실험에는 쓰지 않는다
+streamlit==1.69.0

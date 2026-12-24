@@ -1,0 +1,7 @@
+{
+ "F": "The enhancement tracking issue for \"{title}\" records one code change for its {stage} stage. In which minor Kubernetes release did that change ship, and what did the release notes say about it?",
+ "R": "A Kubernetes release note says: \"{note}\" Which enhancement proposal is this change part of, and which release was planned for the {stage} stage of that proposal?",
+ "K": "Which release was planned for the {stage} stage of the one proposal that \"{title}\" {relation}?",
+ "T": "Which release was planned for the {stage} stage of \"{title}\", and according to the documentation, what was its default setting in that release?",
+ "S": "Which release was planned for the {stage} stage of \"{title}\"?"
+}
